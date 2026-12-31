@@ -1,0 +1,31 @@
+# Godot caches and generated Android build template
+.godot/
+/android/
+
+# Local exports and signing credentials
+/build/
+/builds/
+/exports/
+*.apk
+*.aab
+*.pck
+*.keystore
+*.jks
+*.pfx
+export_credentials.cfg
+
+# .NET build outputs and per-user IDE settings
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+
+# Local tools and OS metadata
+/.codex/
+.DS_Store
+Thumbs.db
+Desktop.ini
