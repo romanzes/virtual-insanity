@@ -60,7 +60,7 @@ func _ready():
 	lamp(Vector3(-2.34,0,-2.12))
 	mark("Plant")
 	plant(Vector3(2.36,0,-2.23),1.1)
-	mark("Wall art")
+	monstera()
 	back_wall()
 	var mesh := ArrayMesh.new()
 	flush(mesh, false)
@@ -277,14 +277,6 @@ func table():
 		box(b+Basis.from_euler(rot)*Vector3(0.008,0,0),Vector3(0.313,0.049,0.384),IVORY,rot)
 	box(p+Vector3(-0.18,0.657,-0.08),Vector3(0.19,0.004,0.06),BRASS,Vector3(0,-0.22,0))
 	shadow(p+Vector3(-0.18,0.516,-0.08),0.4,0.39)
-	mark("Mug")
-	var mug = p+Vector3(0.25,0.518,0.17)
-	shadow(mug,0.17,0.14)
-	tube(mug+Vector3(0,0.076,0),0.072,0.15,"69c4bb",1.11)
-	tube(mug+Vector3(0,0.152,0),0.07,0.003,"351b19")
-	for i in 14:
-		var a = TAU*i/14
-		tube(mug+Vector3(0.085+0.05*cos(a),0.078+0.05*sin(a),0),0.012,0.026,"69c4bb",1,Vector3(0,0,a),false,8)
 
 func console():
 	frame = Transform3D(Basis(Vector3.UP,-1.23),Vector3(2,0,-0.72))
@@ -342,16 +334,86 @@ func plant(p,k):
 		oval(Vector3(0,0.45,0)+dir*h,Vector3(0.21,h*0.84,0.079),["539556","8db748","338268"][i%3],rot)
 	frame = Transform3D.IDENTITY
 
-func back_wall():
+func monstera():
+	mark("Monstera")
+	frame = Transform3D(Basis.IDENTITY, Vector3(0.54,0.7725,-2.884))
+	shadow(Vector3(0,0.002,0),0.22,0.175)
+	tube(Vector3(0,0.012,0),0.133,0.024,"bd5836",1.04)
+	tube(Vector3(0,0.119,0),0.094,0.19,"ef8850",1.32)
+	tube(Vector3(0,0.195,0),0.131,0.038,"ffae68")
+	tube(Vector3(0,0.215,0),0.119,0.006,DARK)
+	var pot := frame
+	var stems := [Vector3(-0.035,0.66,-0.05),Vector3(0.14,0.54,0),
+		Vector3(-0.18,0.48,0.025),Vector3(0.055,0.425,0.11),Vector3(-0.09,0.35,0.09)]
+	for i in stems.size():
+		var root := Vector3(0,0.21,0)
+		var stem: Vector3 = stems[i]-root
+		frame = pot*Transform3D(Basis(Quaternion(Vector3.UP,stem.normalized())),root+stem/2)
+		tube(Vector3.ZERO,0.007,stem.length(), "568948",0.7,Vector3.ZERO,false,7)
+		var tilt: float = [-0.35,0.92,-1.1,0.52,-0.8][i]
+		var size: float = [0.24,0.26,0.25,0.235,0.18][i]
+		var rotation := Basis.from_euler(Vector3(-0.42,-0.24*signf(tilt),tilt))
+		frame = pot*Transform3D(rotation.scaled(Vector3.ONE*size),stems[i])
+		monstera_leaf(i)
+	frame = Transform3D.IDENTITY
+
+func monstera_leaf(index: int):
+	# Fold two lobed halves around a raised central vein.
+	var edge := [Vector2(0,0),Vector2(0.17,-0.19),Vector2(0.39,-0.13),
+		Vector2(0.53,0.08),Vector2(0.16,0.26),Vector2(0.54,0.17),
+		Vector2(0.52,0.39),Vector2(0.12,0.51),Vector2(0.49,0.47),
+		Vector2(0.37,0.68),Vector2(0.11,0.71),Vector2(0.31,0.76),Vector2(0,1)]
 	for side in [-1,1]:
-		frame = Transform3D(Basis(Vector3.UP,-side*PI/2),Vector3(side*2.95,1.97,-0.44))
-		for i in [-1,1]:
-			box(Vector3(i*0.49,0,0),Vector3(0.84,1.09,0.075),DARK)
-			box(Vector3(i*0.49,0,0.04),Vector3(0.77,1.02,0.02),IVORY)
-			box(Vector3(i*0.49,0,0.055),Vector3(0.64,0.89,0.014),PINE if i<0 else RED)
-			tube(Vector3(i*0.49,0.12,0.07),0.21,0.012,BRASS,1,Vector3(PI/2,0,0))
-			for j in 4:
-				box(Vector3(i*0.49,-0.13-j*0.065,0.074),Vector3(0.49,0.025,0.01),IVORY)
+		var color := Color(["449952","31794d","247054","40964c","237553"][index])
+		if side == -1:
+			color = color.lightened(0.13)
+		var last := Vector3.ZERO
+		var spine := Vector3.ZERO
+		for i in range(1,edge.size()):
+			var v: Vector2 = edge[i]
+			var tip := Vector3(side*v.x,-v.y,-0.23*v.x)
+			var middle := Vector3(0,-maxf(0,(i-2)/10.0),0)
+			tri(last,tip,middle,color,color,color.lightened(0.09))
+			if middle != spine:
+				tri(last,middle,spine,color,color.lightened(0.09),color.lightened(0.09))
+			last = tip
+			spine = middle
+	tube(Vector3(0,-0.44,0),0.009,0.89,"aac960",1,Vector3.ZERO,true,6)
+
+func wall_clock():
+	mark("Wall clock")
+	frame = Transform3D(Basis(Vector3.UP,PI/2),Vector3(-2.96,1.97,-0.40))
+	var front := Vector3(PI/2,0,0)
+	tube(Vector3.ZERO,0.635,0.10,WOOD,1,front,false,64)
+	tube(Vector3(0,0,0.054),0.606,0.025,BRASS,1,front,true,64)
+	tube(Vector3(0,0,0.069),0.574,0.015,INK,1,front,true,64)
+	tube(Vector3(0,0,0.08),0.55,0.012,"ffe8bc",1,front,true,64)
+	for i in 60:
+		var angle := -i*TAU/60
+		var major := i%5==0
+		var radius := 0.465 if major else 0.495
+		var size := Vector3(0.038,0.10,0.009) if major else Vector3(0.011,0.04,0.009)
+		box(Vector3(0,radius,0.09).rotated(Vector3.BACK,angle),size,INK,Vector3(0,0,angle),true)
+	for hand in [Vector3(55,0.29,0.05),Vector3(-60,0.415,0.032),Vector3(-158,0.46,0.014)]:
+		var angle := deg_to_rad(hand.x)
+		var second: bool = hand.z<0.02
+		var center := Vector3(0,(hand.y-0.08)/2,0.116 if second else 0.103)
+		box(center.rotated(Vector3.BACK,angle),Vector3(hand.z,hand.y+0.08,0.01),
+			RED if second else INK,Vector3(0,0,angle),true)
+	tube(Vector3(0,0,0.13),0.046,0.02,BRASS,1,front,true)
+	frame = Transform3D.IDENTITY
+
+func back_wall():
+	wall_clock()
+	mark("Wall art")
+	frame = Transform3D(Basis(Vector3.UP,-PI/2),Vector3(2.95,1.97,-0.44))
+	for i in [-1,1]:
+		box(Vector3(i*0.49,0,0),Vector3(0.84,1.09,0.075),DARK)
+		box(Vector3(i*0.49,0,0.04),Vector3(0.77,1.02,0.02),IVORY)
+		box(Vector3(i*0.49,0,0.055),Vector3(0.64,0.89,0.014),PINE if i<0 else RED)
+		tube(Vector3(i*0.49,0.12,0.07),0.21,0.012,BRASS,1,Vector3(PI/2,0,0))
+		for j in 4:
+			box(Vector3(i*0.49,-0.13-j*0.065,0.074),Vector3(0.49,0.025,0.01),IVORY)
 	frame = Transform3D.IDENTITY
 	mark("Bookshelves")
 	for x in [-1.72,1.72]:
