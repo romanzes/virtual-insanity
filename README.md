@@ -23,6 +23,7 @@ The first thing I want to test is [scene, level, or mechanic].
 
 Inspect the project and explain what my setup supports. Recommend a
 viewpoint, controls, a comfortable way to move, and a deployment method.
+If there are cutscenes, ask me how I want to view them in VR.
 Explain what I might miss when testing this way. Ask me about any open
 choices before you change the project.
 
@@ -44,6 +45,10 @@ Choose the setup that lets you test the part of the game you care about. For exa
 | Whether the jump through the doorway feels right | The original game on a large virtual screen | This preserves framing and timing but offers fewer depth cues. |
 
 You can keep a gamepad or keyboard, use tracked controllers or gestures, or simplify the controls for the test. Reserve a way to freeze and resume. If rapid camera movement is uncomfortable, consider a stable viewpoint or teleportation and decide whether that changes what you’re trying to measure.
+
+### How should cutscenes work?
+
+An outside observer can miss a reveal that depends on a camera move. If your game has cutscenes, your agent should ask what you want to test. You might watch the original shot on a virtual screen, compare it with the external view using an inset, or choose an immersive viewpoint for each shot.
 
 ## Run a playtest
 

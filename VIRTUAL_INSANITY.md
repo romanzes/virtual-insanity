@@ -48,6 +48,24 @@ choose a virtual screen and their usual gamepad to evaluate jump timing.
 The same developer might choose an external view for inspecting how the
 character fits through gaps. Keep the feedback tools usable in either view.
 
+### Decide how to show cutscenes
+
+Check for cutscenes and scripted camera sequences, including in games
+with native VR. **If present, ask the developer how they want to view
+them before implementing that part of the build.** A separate observer
+can see the actors move but miss a camera pan that reveals a clue.
+
+- To test framing, cuts, and timing, show the original camera feed on a
+  stable virtual screen during the sequence.
+- To inspect staging, keep the external view. Offer an inset of the
+  original camera feed so the developer can compare the two views.
+- For an immersive adaptation, agree on where to place the viewer for
+  each shot. Preserve head tracking and avoid forcing the headset through
+  the original camera's turns and acceleration.
+
+Agree on how to enter and leave the sequence. When recording feedback,
+include the sequence, playback time, and which view the developer used.
+
 ## Build the inspection tools
 
 Keep these tools in a dedicated test configuration. Preserve ordinary
@@ -156,6 +174,11 @@ Run a complete playtest using the chosen viewpoint and input scheme.
    Confirm that an unpaired client cannot read the feedback.
 5. Apply a requested change, redeploy, and check it in the headset. Verify
    the ordinary build still behaves as intended.
+
+For games with cutscenes, test a camera-driven reveal. Verify that the
+chosen view conveys the intended action, freezing and resuming preserve
+the shot and timing, and ending or skipping restores gameplay controls
+and viewpoint.
 
 Report which checks ran on hardware, which were simulated, and anything
 the developer still needs to confirm.
