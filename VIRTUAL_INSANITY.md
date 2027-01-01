@@ -123,12 +123,22 @@ When asked, identify the most recent completed session for this game.
 Check its build against the current project. If the session is empty,
 missing, or inaccessible, say so instead of silently using older feedback.
 
-Review all comments together. Preserve things the developer liked, group
-related changes, and flag conflicting instructions or targets you cannot
-identify. Ask about consequential ambiguity before acting on it. When
-asked to address feedback, implement and verify the clear requests, report
-what changed and what remains unresolved, and deploy the next VR test
-build. Keep earlier feedback distinguishable from new sessions.
+Review all comments together. Preserve things the developer liked and flag
+conflicting instructions or targets you cannot identify. Ask about
+consequential ambiguity before acting on it.
+
+When asked to address feedback, implement and verify each independent
+request. In projects that use version control, **make one commit per
+feedback item by default**. Include its tests and documentation so the
+developer can review or revert the change independently. Combine items
+when they describe one fix or depend on each other to work correctly.
+For example, two reports of the same input conflict can share a commit,
+while two unrelated changes to the same scene should normally be separate.
+
+Match each addressed item to its commit in the report, briefly explain any
+grouping, and identify unresolved feedback. Deploy the combined result as
+the next VR test build. Keep earlier feedback distinguishable from new
+sessions.
 
 ## Verify the integration
 

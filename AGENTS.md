@@ -55,6 +55,17 @@ only as labeled examples unless the user makes them requirements.
 When reporting changes, identify which reusable instructions and which
 demos were affected, along with what was verified.
 
+## Committing feedback changes
+
+Default to one commit per independent feedback item across all demos and
+the reusable guide. Include the tests and documentation for that item in
+the same commit. Combine items when they describe the same fix or when
+separating them would leave a broken intermediate state. Sharing a session
+or source file alone is insufficient reason to combine changes.
+
+Report which items each commit addresses and briefly explain any grouping.
+Keep private recordings and session files out of version control.
+
 ## Working with Cabin feedback
 
 Read [Cabin Playtest](CABIN_PLAYTEST.md) for controls, build, and retrieval.
