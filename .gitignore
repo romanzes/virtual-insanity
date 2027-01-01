@@ -29,3 +29,7 @@ export_credentials.cfg
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Private playtest notes and recordings
+/feedback/
+__pycache__/

@@ -86,9 +86,30 @@ and finish a session using their actual devices.
 ### Make the session available to the agent
 
 Use a durable session record accessible from the developer's work environment.
-Choose a storage and transfer method appropriate to the game and headset.
-For a standalone device, verify that the agent can retrieve the feedback
-before replacing a build that might erase it.
+For a standalone device, provide automatic local Wi-Fi synchronization
+when the platform permits it. A host-rendered build can write directly to
+the development computer. Verify retrieval before replacing a build that
+might erase feedback.
+
+### Synchronize on the local network
+
+- Pair the test device and development computer through a trusted setup
+  step. Use authenticated, encrypted transfers. Keep credentials out of
+  source control, distributable builds, and logs. Avoid cloud services and
+  wireless device debugging. Limit access to completed feedback sessions.
+- Choose which side initiates the transfer based on network restrictions
+  and device capabilities. Start synchronization automatically when a
+  session ends or when the paired devices reconnect. Document which
+  processes must stay open and any network permissions required.
+- Save locally first. Transfer the session record with all its attachments.
+  Validate them before making the session available for review. Acknowledge
+  receipt to the developer. Distinguish locally saved, waiting, and synced.
+- Preserve originals during outages. Retry incomplete transfers, skip
+  duplicates, and protect existing copies against conflicting content.
+  Provide a manual transfer option when wireless synchronization is
+  unavailable. Tell the developer when only a cached copy is available.
+
+### Preserve the context of each comment
 
 Keep enough context to resolve a comment after play ends. Include the game
 and build, session identity and order, scene or level, comment content, and
@@ -120,7 +141,10 @@ Run a complete playtest using the chosen viewpoint and input scheme.
 3. End the session. From the agent's work environment, retrieve the three
    saved comments and identify their intended targets. Verify that a newer
    session can be distinguished from this one.
-4. Apply a requested change, redeploy, and check it in the headset. Verify
+4. With the cable disconnected, finish a session while the computer is
+   offline, reconnect, and verify that every attachment arrives once.
+   Confirm that an unpaired client cannot read the feedback.
+5. Apply a requested change, redeploy, and check it in the headset. Verify
    the ordinary build still behaves as intended.
 
 Report which checks ran on hardware, which were simulated, and anything

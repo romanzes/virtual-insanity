@@ -54,3 +54,15 @@ only as labeled examples unless the user makes them requirements.
 
 When reporting changes, identify which reusable instructions and which
 demos were affected, along with what was verified.
+
+## Working with Cabin feedback
+
+Read [Cabin Playtest](CABIN_PLAYTEST.md) for controls, build, and retrieval.
+When the developer asks for the latest Cabin feedback, run
+`python tools/latest_feedback.py` to refresh over Wi-Fi. If the headset
+is unavailable, distinguish the last PC copy from verified current feedback.
+Use `--usb` for a connected fallback. Review the reported session, including
+any attached voice notes. Identify the build and
+distinguish incomplete sessions. Do not infer comments from filenames or
+send recordings to an external service without permission. If feedback
+concerns inspection or recording itself, apply the scope rules above.
