@@ -318,3 +318,21 @@ func back_wall():
 	for y in [0.55,1.57]:
 		box(Vector3(0,y,2.84),Vector3(0.98,0.84,0.05),OAK)
 	oval(Vector3(-0.47,1,2.76),Vector3(0.105,0.105,0.15),BRASS)
+
+# The decorative mesh has no physics bodies. Reserve standing space around
+# the same furniture footprints, in cabin-local floor coordinates.
+func can_stand(point: Vector3) -> bool:
+	var p := Vector2(point.x, point.z)
+	const CLEARANCE := 0.32
+	if absf(p.x) > 2.6 or p.y < -2.35 or p.y > 2.08:
+		return false
+	if Rect2(-2.86, -1.67, 1.21, 2.54).grow(CLEARANCE).has_point(p):
+		return false
+	if p.distance_to(Vector2(-0.43, -0.64)) < 0.67 + CLEARANCE:
+		return false
+	if p.distance_to(Vector2(-2.34, -2.12)) < 0.38 + CLEARANCE:
+		return false
+	if p.distance_to(Vector2(2.36, -2.23)) < 0.62 + CLEARANCE:
+		return false
+	var local := (p - Vector2(2, -0.72)).rotated(-1.23)
+	return not Rect2(-1.11, -0.39, 2.22, 0.78).grow(CLEARANCE).has_point(local)

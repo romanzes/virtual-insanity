@@ -23,3 +23,13 @@ fov = 66.0
 near = 0.04
 far = 120.0
 current = true
+
+[node name="Left" type="XRController3D" parent="Viewer"]
+tracker = &"left_hand"
+
+[node name="Right" type="XRController3D" parent="Viewer"]
+tracker = &"right_hand"
+
+[node name="Aim" type="MeshInstance3D" parent="Viewer"]
+top_level = true
+cast_shadow = 0
