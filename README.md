@@ -24,6 +24,8 @@ The first thing I want to test is [scene, level, or mechanic].
 Inspect the project and explain what my setup supports. Recommend a
 viewpoint, controls, a comfortable way to move, and a deployment method.
 If there are cutscenes, ask me how I want to view them in VR.
+Check where each 2D interface element belongs, especially hints tied
+to objects in the scene.
 Explain what I might miss when testing this way. Ask me about any open
 choices before you change the project.
 
@@ -49,6 +51,10 @@ You can keep a gamepad or keyboard, use tracked controllers or gestures, or simp
 ### How should cutscenes work?
 
 An outside observer can miss a reveal that depends on a camera move. If your game has cutscenes, your agent should ask what you want to test. You might watch the original shot on a virtual screen, compare it with the external view using an inset, or choose an immersive viewpoint for each shot.
+
+### Where does the 2D interface go?
+
+In a 3D view, a “Pick up key” hint should stay beside the key as you move your head. A pause menu can have its own panel. If you’re watching the game on a virtual screen, hints should stay aligned with the items in that picture.
 
 ## Run a playtest
 

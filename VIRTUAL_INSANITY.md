@@ -66,6 +66,27 @@ can see the actors move but miss a camera pan that reveals a clue.
 Agree on how to enter and leave the sequence. When recording feedback,
 include the sequence, playback time, and which view the developer used.
 
+### Place 2D interface elements in VR
+
+Inventory the game's 2D UI and identify what each element refers to.
+Preserve that relationship in every view the developer will use.
+
+- **Object hints and labels.** In a 3D view, anchor each hint to its
+  subject in world space. For example, place “Pick up key” beside the
+  key at its depth. If the original game calculates pixel coordinates
+  from the game camera, use the underlying object or world position
+  instead. A separate floating overlay can point to the wrong item as
+  soon as the viewer moves.
+- **Menus and global status.** Choose a readable position for information
+  without a world target, such as a pause menu or score. Keep it reachable
+  without covering the scene or interfering with inspection controls.
+- **Virtual screens and camera insets.** Keep the original UI aligned with
+  its camera image. When switching to a 3D view, reattach contextual hints
+  to their subjects and hide any duplicate overlays.
+
+When frozen, keep the hint attached to the frozen target. Allow its
+orientation to follow the viewer for readability without moving the target.
+
 ## Build the inspection tools
 
 Keep these tools in a dedicated test configuration. Preserve ordinary
@@ -179,6 +200,11 @@ For games with cutscenes, test a camera-driven reveal. Verify that the
 chosen view conveys the intended action, freezing and resuming preserve
 the shot and timing, and ending or skipping restores gameplay controls
 and viewpoint.
+
+For contextual UI, move your head sideways, approach the item, and switch
+between the available views. Check that the hint stays beside the correct
+item, remains readable in both eyes, and appears and disappears under the
+intended gameplay conditions. Repeat while inspecting a frozen scene.
 
 Report which checks ran on hardware, which were simulated, and anything
 the developer still needs to confirm.
